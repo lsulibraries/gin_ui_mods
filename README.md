@@ -23,14 +23,19 @@ gin_ui_mods/
 ├── gin_ui_mods.module
 ├── gin_ui_mods.routing.yml
 ├── src/
-│   └── Controller/
-│       └── GinThemeModeController.php
+│   ├── Controller/
+│   │   └── GinThemeModeController.php
+│   └── Plugin/
+│       └── Action/
+│           └── AddUserToAuthorizedEditors.php
 ├── js/
+│   ├── gin-flag-review-icon.js
 │   ├── gin-relabel-usermenu.js
 │   ├── gin-sidebar-default-open.js
 │   └── gin-sidebar-theme-toggle.js
 └── css/
     ├── gin-admin.css
+    ├── gin-flag-review-icon.css
     └── gin-media-video-frame.css
 ```
 
@@ -49,6 +54,7 @@ These libraries are attached on admin routes by `gin_ui_mods_page_attachments()`
 
 ## Changelog
 
+- **2026-12-02:** Removed a leftover debug block from `gin_ui_mods_page_attachments()`. It loaded the current user on every admin page and printed the user ID, Gin `user.data` and the user entity's field names into `drupalSettings` in the page source. The library attachments are unchanged. Also corrected the SharePoint login link's comment and added the review-flag files and the `AddUserToAuthorizedEditors` action to the file tree.
 - **2026-11-20:** Local video media show their first frame in the media library instead of the generic file icon, so editors can tell uploaded videos apart. The preview is a muted, paused `<video preload="metadata">` in the `media_library` view mode; the generic icon stays behind it for files the browser cannot decode.
 
 ## Theme mode route

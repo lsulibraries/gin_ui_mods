@@ -4,7 +4,6 @@ use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
-use Drupal\user\Entity\User;
 
 /**
  * @file
@@ -30,23 +29,6 @@ function gin_ui_mods_page_attachments(array &$attachments): void
     $attachments['#attached']['library'][] = 'gin_ui_mods/user_menu_labels';
     $attachments['#attached']['library'][] = 'gin_ui_mods/sidebar_theme_toggle';
     $attachments['#attached']['library'][] = 'gin_ui_mods/flag_review_icon';
-
-    // Temporary debug: expose likely Gin user preference storage to JS console.
-    $uid = (int) $current_user->id();
-    $user = User::load($uid);
-    $user_data = \Drupal::service('user.data');
-    $gin_data = $user_data->get('gin', $uid);
-
-    $attachments['#attached']['drupalSettings']['ginUiModsDebugStorage'] = [
-      'uid' => $uid,
-      'admin_theme' => $admin_theme,
-      'is_admin_route' => $is_admin_route,
-      'is_gin_context' => $is_gin_context,
-      'user_data_gin' => $gin_data,
-      'user_data_gin_keys' => is_array($gin_data) ? array_keys($gin_data) : [],
-      'user_data_gin_toolbar' => $user_data->get('gin_toolbar', $uid),
-      'user_entity_keys' => $user ? array_keys($user->toArray()) : [],
-    ];
   }
 }
 
@@ -90,7 +72,7 @@ function gin_ui_mods_form_user_login_form_alter(array &$form, FormStateInterface
     '#weight' => 11,
   ];
 
-    // Springshare link.
+  // SharePoint link.
   $form['more-links']['gin_ui_mods_Sharepoint_link'] = [
     '#type' => 'link',
     '#title' => t('Sharepoint'),
