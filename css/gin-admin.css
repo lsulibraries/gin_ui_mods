@@ -106,9 +106,12 @@ body.gin--vertical-toolbar .toolbar .toolbar-bar #toolbar-item-administration-tr
 /*
  * Sidebar logo. Gin takes one logo (the horizontal LSU | Libraries PNG),
  * which the collapsed 66px rail squeezes to 65 x 12px. On desktop the
- * collapsed rail shows the stacked lockup instead, drawn behind the same
- * link, and the two cross-fade as the sidebar opens and closes. The <img>
- * only fades (never display: none), so the link keeps its accessible name.
+ * collapsed rail shows the stacked lockup instead (from the brand file
+ * LSU_Libraries_vert_dark gry_RGB.ai), drawn behind the same link, and the
+ * two cross-fade as the sidebar opens and closes. The SVG is a mask, so it
+ * takes Gin's text color in light and dark mode and the accent on hover.
+ * The <img> only fades (never display: none), so the link keeps its
+ * accessible name.
  */
 @media (min-width: 61em) {
   body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo {
@@ -121,10 +124,17 @@ body.gin--vertical-toolbar .toolbar .toolbar-bar #toolbar-item-administration-tr
     inset-block: 0;
     inset-inline-start: 0;
     width: var(--gin-toolbar-width-collapsed, 66px);
-    background: url("../images/lsu-libraries-stacked.svg") no-repeat center / 42px auto;
+    background-color: var(--gin-color-text-light, #999);
+    -webkit-mask: url("../images/lsu-libraries-stacked.svg") no-repeat center / 40px auto;
+    mask: url("../images/lsu-libraries-stacked.svg") no-repeat center / 40px auto;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .2s ease-out;
+    transition: opacity .2s ease-out, background-color .2s ease-out;
+  }
+
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo:hover::before,
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo:focus-visible::before {
+    background-color: var(--gin-color-primary, #999);
   }
 
   body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo img {
@@ -150,6 +160,13 @@ body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo:focus
   body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo::before,
   body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo img {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo::before {
+    forced-color-adjust: none;
+    background-color: LinkText;
   }
 }
 
