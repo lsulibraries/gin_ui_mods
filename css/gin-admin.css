@@ -99,27 +99,66 @@ ul.toolbar-menu > li .toolbar-logo {
   margin: 5px 0 20px 0;
 }
 
-/* .toolbar-logo img {
-  display: block;
-  width: 90px;
-  max-width: none;
-  height: 28px;
-  object-fit: none;
-  object-position: left center;
-  opacity: 1;
-  visibility: visible;
-} */
-
-body:not([data-toolbar-menu="open"]) .toolbar-logo {
-  /* styles when not open */
-}
-
-body.gin--vertical-toolbar .toolbar .toolbar-bar #toolbar-item-administration-tray a.toolbar-logo {
-
-}
-
 body.gin--vertical-toolbar .toolbar .toolbar-bar #toolbar-item-administration-tray .toolbar-logo img {
     max-width: calc(var(--gin-toolbar-width) - 130px);
+}
+
+/*
+ * Sidebar logo. Gin takes one logo (the horizontal LSU | Libraries PNG),
+ * which the collapsed 66px rail squeezes to 65 x 12px. On desktop the
+ * collapsed rail shows the stacked lockup instead, drawn behind the same
+ * link, and the two cross-fade as the sidebar opens and closes. The <img>
+ * only fades (never display: none), so the link keeps its accessible name.
+ */
+@media (min-width: 61em) {
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo {
+    position: relative;
+  }
+
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--gin-toolbar-width-collapsed, 66px);
+    background: url("../images/lsu-libraries-stacked.svg") no-repeat center / 42px auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease-out;
+  }
+
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo img {
+    transition: opacity .2s ease-out;
+  }
+
+  body.gin--vertical-toolbar:not([data-toolbar-menu="open"]) #toolbar-item-administration-tray .toolbar-logo::before {
+    opacity: 1;
+  }
+
+  body.gin--vertical-toolbar:not([data-toolbar-menu="open"]) #toolbar-item-administration-tray .toolbar-logo img {
+    opacity: 0;
+  }
+}
+
+body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--gin-color-focus-border), inset 0 0 0 4px var(--gin-color-focus);
+  border-radius: var(--gin-border-m, 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo::before,
+  body.gin--vertical-toolbar #toolbar-item-administration-tray .toolbar-logo img {
+    transition: none;
+  }
+}
+
+/* Mobile tray: the 28px box above clipped the logo's foot and left edge. */
+@media (max-width: 60.99em) {
+  body.gin--vertical-toolbar .toolbar #toolbar-item-administration-tray .toolbar-logo {
+    height: auto;
+    padding-inline: var(--gin-spacing-m, 1rem);
+  }
 }
 
 body.path-admin .views-field.views-field-field-record-type .marker,
